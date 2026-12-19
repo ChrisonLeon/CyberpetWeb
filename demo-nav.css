@@ -1,0 +1,9 @@
+.web-home {
+  display: table;
+  margin: 1rem auto .65rem;
+  color: #dcccff;
+  font: 600 .875rem/1.5 system-ui, sans-serif;
+  text-decoration: none;
+}
+.web-home:hover { text-decoration: underline; }
+.web-home:focus-visible { outline: 2px solid #dcccff; outline-offset: 4px; }

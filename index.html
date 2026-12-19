@@ -4,210 +4,204 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' cyberpet: blob:; media-src 'self' cyberpet: blob:; connect-src 'self' cyberpet:; base-uri 'none'; form-action 'none'">
-<title>Cyberpet</title>
-<link rel="stylesheet" href="style.css">
-<script src="model.js" defer></script>
-<script src="art.js" defer></script>
-<script src="desk-stickers.js" defer></script>
-<script src="scene.js" defer></script>
-<script src="mahjong-sample.js" defer></script>
-<script src="key-audio.js" defer></script>
-<script src="desk-play.js" defer></script>
-<script src="desk-tools-ui.js" defer></script>
-<script src="ui.js" defer></script>
+<meta name="theme-color" content="#14121d">
+<meta name="description" content="Cyberpet 是一只会敲键盘、够鼠标、举水瓶提醒你的互动桌宠。在线试玩，或下载 Windows、macOS、Linux 和 Android 版本。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cyberpet · 互动桌宠">
+<meta property="og:description" content="敲键盘它跟着敲，累了还能陪你推一局纸团。">
+<meta property="og:image" content="https://cyberpetweb.onrender.com/assets/official/keyboard.jpg">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Cyberpet · 互动桌宠</title>
+<link rel="icon" type="image/png" href="assets/official/icon.png">
+<link rel="stylesheet" href="official.css">
+<script src="official.js" defer></script>
 </head>
 <body>
-<main id="panel" hidden>
-  <header class="top">
-    <div class="brand"><div class="mark" aria-hidden="true">✦</div><div><h1>Cyberpet</h1><p>桌宠工作台</p></div></div>
-    <div class="top-actions">
-      <div class="status" id="status"><span></span><strong id="status-text">正在启动</strong></div>
-      <button type="button" class="quiet exit" id="quit" title="完全退出 Cyberpet">退出</button>
-    </div>
-  </header>
-  <div class="workspace">
-    <section class="preview" aria-label="桌宠预览">
-      <div class="preview-header"><div><p class="kicker">桌面预览</p><h2 id="pet-name"></h2></div><span class="theme" id="theme"></span></div>
-      <div class="stage" id="stage">
-        <canvas id="pet" aria-label="桌宠动画"></canvas>
-        <aside id="desk-alert" aria-label="桌宠提醒" hidden>
-          <p id="desk-alert-text" role="status"></p>
-          <div id="desk-alert-actions" class="system-buttons"></div>
-        </aside>
-        <section id="desk-play" aria-label="20 秒摸鱼" hidden>
-          <div class="play-line"><strong>20 秒摸鱼</strong><span id="play-clock" role="timer"></span><button type="button" class="quiet" id="play-close">退出</button></div>
-          <div class="play-line"><button type="button" id="play-pass">推回纸团</button><span id="play-status" role="status"></span></div>
-        </section>
-        <div class="overlay-grip" id="overlay-grip" hidden aria-hidden="true">⠿</div>
-        <button type="button" id="edge-return" hidden aria-label="退出巡游并归位">归位</button>
-        <div id="desk-overlay" hidden>
-          <div class="edge-links">
-            <button type="button" id="desk-toggle" aria-expanded="false" aria-controls="desk-popover">桌边</button>
-            <button type="button" class="edge-link" id="edge-note" hidden aria-label="查看侧边便签">便签</button>
-            <button type="button" class="edge-link" id="edge-album" hidden aria-label="打开贴纸纪念册">贴纸</button>
-          </div>
-          <section id="desk-popover" aria-label="桌边工具" hidden></section>
-        </div>
-        <button class="floating" id="pet-menu" type="button" title="打开控制面板" aria-label="打开控制面板">⚙</button>
-      </div>
-      <div class="preview-actions">
-        <button type="button" class="primary" id="overlay">显示桌宠</button>
-        <button type="button" id="rage">试试暴走</button>
-        <button type="button" id="petting">摸摸它</button>
-        <button type="button" class="quiet" id="play-start" hidden>20 秒摸鱼</button>
-      </div>
-      <p class="hint" id="platform-hint"></p>
-      <p class="hint" id="scene-hint">轻点脑袋会触发暴走，按住轻抚能让它开心。</p>
-    </section>
-    <section class="controls" aria-label="桌宠设置">
-      <div class="control-tabs" id="control-tabs" role="tablist" aria-label="设置分类">
-        <button type="button" id="tab-appearance" role="tab" aria-selected="true" aria-controls="control-appearance" data-tab="appearance">外观</button>
-        <button type="button" id="tab-desk" role="tab" aria-selected="false" aria-controls="control-desk" data-tab="desk" tabindex="-1" hidden>桌边</button>
-        <button type="button" id="tab-sound" role="tab" aria-selected="false" aria-controls="control-sound" data-tab="sound" tabindex="-1">声音</button>
-        <button type="button" id="tab-system" role="tab" aria-selected="false" aria-controls="control-system" data-tab="system" tabindex="-1">系统</button>
-        <button type="button" id="tab-about" role="tab" aria-selected="false" aria-controls="control-about" data-tab="about" tabindex="-1">关于</button>
-      </div>
-      <div class="control-pages">
-      <div id="control-desk" role="tabpanel" aria-labelledby="tab-desk" class="control-page" hidden>
-      <section id="desk-panel" class="card desk-panel" aria-label="桌边工具" hidden>
-        <div class="desk-tabs" id="desk-tabs" role="tablist" aria-label="桌边工具">
-          <button type="button" id="desk-tab-tools" role="tab" aria-selected="true" aria-controls="desk-page-tools" data-tab="tools">专注</button>
-          <button type="button" id="desk-tab-note" role="tab" aria-selected="false" aria-controls="desk-page-note" data-tab="note" tabindex="-1">便签</button>
-          <button type="button" id="desk-tab-reminder" role="tab" aria-selected="false" aria-controls="desk-page-reminder" data-tab="reminder" tabindex="-1">提醒</button>
-          <button type="button" id="desk-tab-album" role="tab" aria-selected="false" aria-controls="desk-page-album" data-tab="album" tabindex="-1">纪念册</button>
-        </div>
-        <div id="desk-page-tools" role="tabpanel" aria-labelledby="desk-tab-tools">
-          <div id="desk-panel-controls"></div>
-        </div>
-        <div id="desk-page-note" role="tabpanel" aria-labelledby="desk-tab-note" hidden>
-        <form id="desk-note" class="desk-form">
-          <label class="field">回桌便签<textarea id="desk-note-value" maxlength="240" rows="2" placeholder="回来先做什么？"></textarea></label>
-          <div class="system-buttons"><button type="submit">保存便签</button><button type="button" id="desk-note-clear" class="quiet">完成并清除</button></div>
-        </form>
-        </div>
-        <div id="desk-page-reminder" role="tabpanel" aria-labelledby="desk-tab-reminder" hidden>
-        <form id="desk-reminder" class="desk-form">
-          <label class="row">模板<select id="desk-reminder-id"><option value="water">喝水</option><option value="walk">起来走走</option><option value="rest">休息一下</option></select></label>
-          <label class="field">提醒名称<input id="desk-reminder-label" maxlength="32" type="text"></label>
-          <label class="field">几分钟后提醒<input type="number" id="desk-reminder-minutes" min="1" max="1440" value="30" required></label>
-          <label class="check"><input type="checkbox" id="desk-reminder-repeat">确认后按同样间隔重复</label>
-          <div class="system-buttons"><button type="submit">设置提醒</button><button type="button" class="quiet" id="desk-reminder-preview">试看桌宠提醒</button></div>
-        </form>
-        <div id="desk-rules"></div>
-        </div>
-        <div id="desk-page-album" role="tabpanel" aria-labelledby="desk-tab-album" hidden>
-          <div class="album-header"><h2>桌面纪念册</h2><output id="album-count"></output></div>
-          <div id="album-grid" class="album-grid"></div>
-        </div>
-        <p id="desk-quiet-note" class="hint" hidden>演示静音已开启。可在「专注」里关闭。</p>
-        <p class="notice" id="desk-panel-notice" role="status"></p>
-      </section>
-      </div>
-      <div id="control-appearance" role="tabpanel" aria-labelledby="tab-appearance" class="control-page">
-      <div class="card">
-        <h2>选择伙伴</h2><div id="animals" class="animals"></div>
-        <label class="range">整体大小 <output id="scale-out"></output><input type="range" id="scale" min="55" max="150"></label>
-        <label class="row">键鼠套装<select id="gear"><option value="match">跟随动物</option></select></label>
-        <label class="row">键盘布局<select id="keyboardLayout"></select></label>
-        <label class="row">键鼠方向<select id="orientation"><option value="reverse">反向 · 面对面</option><option value="forward">正向 · 同一侧</option></select></label>
-      </div>
-      <div class="card">
-        <h2>头像与配饰</h2>
-        <div class="file-row"><button type="button" id="avatar">选择头像</button><span id="avatar-name">默认头像</span><button type="button" class="quiet" id="avatar-clear">移除</button></div>
-        <label class="range" id="avatar-outline-row" hidden>头像描边 <output id="avatarOutline-out"></output><input type="range" id="avatarOutline" min="0" max="12" step="0.5"></label>
-        <label class="range">脑袋大小 <output id="headScale-out"></output><input type="range" id="headScale" min="55" max="160"></label>
-        <div class="row"><label class="check"><input type="checkbox" id="headLocked">锁定脑袋位置</label><button type="button" class="quiet" id="head-reset">重置位置</button></div>
-        <label class="row">脖子配饰<select id="accessory"><option value="none">无</option><option value="bell">铃铛</option><option value="collar">项圈</option><option value="bow">蝴蝶结</option></select></label>
-      </div>
-      </div>
-      <div id="control-sound" role="tabpanel" aria-labelledby="tab-sound" class="control-page" hidden>
-      <div class="card">
-        <h2>暴走反应</h2>
-        <div class="file-row"><button type="button" id="audio">选择配音</button><span id="audio-name">未选择 · 使用默认叫声</span><button type="button" class="quiet" id="audio-clear">移除</button></div>
-        <label class="field">头顶文字<input type="text" id="message" maxlength="80" placeholder="例如：今天的键盘归我！"></label>
-      </div>
-      <div class="card">
-        <h2>声音</h2>
-        <label class="row">键盘轴体<select id="keySound">
-          <option value="mahjong">麻将音</option><option value="blue">青轴</option>
-          <option value="mokugyo">木鱼</option><option value="catpaw">奶猫爪</option>
-        </select></label>
-        <label class="range">键盘音量 <output id="keyVolume-out"></output><input type="range" id="keyVolume" min="0" max="100"></label>
-        <div class="row"><label class="check"><input type="checkbox" id="muted">静音</label><button type="button" class="quiet" id="preview-key-sound">试听轴体</button></div>
-      </div>
-      </div>
-      <div id="control-system" role="tabpanel" aria-labelledby="tab-system" class="control-page" hidden>
-      <div class="card">
-        <h2>隐私与系统</h2>
-        <label class="row switch"><span>手动隐私模式</span><input type="checkbox" id="privacy"></label>
-        <p class="hint" id="privacy-hint">识别到密码框时自动捂眼。</p>
-        <p class="hint" id="input-diagnostic" hidden></p>
-        <p class="hint" id="input-check-result" aria-live="polite" hidden></p>
-        <div class="system-buttons">
-          <button type="button" id="global-access">开启系统键鼠联动</button>
-          <button type="button" id="mac-input" hidden>授权输入监控</button>
-          <button type="button" id="mac-accessibility" hidden>授权辅助功能</button>
-          <button type="button" id="find-installed-app" hidden>在访达中定位当前应用</button>
-          <button type="button" id="retry-global" hidden>重新检测全局监听</button>
-          <button type="button" id="ime-settings">启用输入法</button>
-          <button type="button" id="ime-picker">切换输入法</button>
-        </div>
-      </div>
-      <section class="card" id="updates" aria-labelledby="updates-title">
-        <h2 id="updates-title">软件更新</h2>
-        <p class="hint" id="update-version"></p>
-        <div class="system-buttons">
-          <button type="button" id="check-update">检查更新</button>
-          <button type="button" class="primary" id="download-update" hidden>下载新版</button>
-        </div>
-        <p class="hint" id="update-result" aria-live="polite" hidden></p>
-      </section>
-      </div>
-      <div id="control-about" role="tabpanel" aria-labelledby="tab-about" class="control-page" hidden>
-      <section class="card author" aria-labelledby="author-title">
-        <h2 id="author-title">关于作者</h2>
-        <div class="author-profile"><div><strong>目的地</strong><p class="hint">抖音号 Destination_L</p></div>
-          <a id="douyin" href="https://v.douyin.com/TynhJBIGu9k/">打开抖音 ↗</a></div>
-        <p class="support-copy">Cyberpet 是我为爱发电的小项目。喜欢它的话，可以请我喝杯咖啡，支持后续维护。</p>
-        <div class="contributions">
-          <button type="button" class="qr-button" data-qr="wechat"><img src="assets/wechat-pay.jpg" alt="" loading="lazy"><span>微信赞赏 · 放大</span></button>
-          <button type="button" class="qr-button" data-qr="alipay"><img src="assets/alipay.jpg" alt="" loading="lazy"><span>支付宝赞赏 · 放大</span></button>
-        </div>
-        <p class="hint" id="stats-notice">首次启动自动发送匿名安装编号、平台和版本至 wechat.chrison.cn。</p>
-        <p class="hint" id="stats-result" aria-live="polite" hidden></p>
-        <div class="system-buttons"><button type="button" id="retry-stats" hidden>重试安装统计</button></div>
-      </section>
-      </div>
-      </div>
-      <p class="notice" id="notice" role="status"></p>
-    </section>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="wordmark" href="./" aria-label="Cyberpet 首页"><img src="assets/official/icon.png" width="34" height="34" alt="">Cyberpet</a>
+    <nav class="main-nav" aria-label="主导航">
+      <a href="#features">好玩的地方</a>
+      <a href="#install">安装与使用</a>
+      <a class="nav-download" href="#downloads">下载 <span aria-hidden="true">↓</span></a>
+    </nav>
   </div>
-  <dialog id="qr-dialog" class="qr-dialog" aria-labelledby="qr-title">
-    <div class="row"><h2 id="qr-title"></h2><button type="button" class="quiet" id="qr-close" autofocus>关闭</button></div>
-    <img id="qr-image" alt="">
-  </dialog>
-  <template id="desk-controls">
-    <div class="desk-controls">
-      <div class="row"><strong data-role="status"></strong><span class="desk-clock" data-role="clock" role="timer"></span></div>
-      <p class="desk-task" data-role="task" hidden></p>
-      <div class="system-buttons" data-role="actions"></div>
-      <div data-role="reminders" aria-live="polite"></div>
-      <div data-role="sidePreview" aria-live="polite" hidden></div>
-      <div class="system-buttons" data-role="menu"></div>
-      <div data-role="edgeMotion" class="desk-edge-motion" hidden>
-        <span>巡游攀爬</span>
-        <div class="system-buttons" role="group" aria-label="巡游攀爬">
-          <button type="button" data-climb="system" aria-pressed="true">跟随系统</button>
-          <button type="button" data-climb="on" aria-pressed="false">开启</button>
-          <button type="button" data-climb="off" aria-pressed="false">关闭</button>
-        </div>
-        <p data-role="edgeMotionPaused" hidden>系统已关闭动画。</p>
+</header>
+<main id="main">
+  <section class="shell hero" aria-labelledby="title">
+    <div class="hero-copy">
+      <p class="hero-version"><span aria-hidden="true"></span> Cyberpet 3.1.0</p>
+      <h1 id="title">给电脑桌面<br><span>养只小动物。</span></h1>
+      <p class="hero-description">你敲键盘，它也跟着敲。抬头提醒你喝口水，歇会儿还能陪你推一局纸团。</p>
+      <div class="hero-actions">
+        <a class="button primary" id="hero-download" href="#downloads">下载 Cyberpet <span aria-hidden="true">↓</span></a>
+        <a class="button secondary" href="demo.html">在线试玩 <span aria-hidden="true">↗</span></a>
       </div>
-      <p class="desk-note-read" data-role="note" hidden></p>
-      <p class="notice" data-role="notice" role="status"></p>
+      <p class="hero-platforms">Windows · macOS · Linux · Android</p>
     </div>
-  </template>
+    <figure class="hero-figure">
+      <div class="hero-art">
+        <span class="hero-orbit" aria-hidden="true"></span>
+        <img src="assets/official/hero.png" width="1120" height="640" fetchpriority="high" alt="黑猫用爪子敲亮了青色键盘，几枚键帽弹了起来">
+      </div>
+      <figcaption><span>黑猫</span><span aria-hidden="true">/</span><span>未来科技键鼠</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="shell section features" id="features" aria-labelledby="features-title">
+    <div class="section-heading">
+      <h2 id="features-title">它在桌角都干些什么？</h2>
+      <p>有时跟着你忙，有时自己在旁边玩。</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature">
+        <img class="feature-media" src="assets/official/keyboard.jpg" width="912" height="620" loading="lazy" alt="白猫伸爪操作桌宠的鼠标">
+        <div class="feature-copy">
+          <h3>跟你一起敲键盘</h3>
+          <p>键帽会从对应位置弹起，鼠标一动，桌宠也会伸爪跟过去。识别到系统标记的密码框时，它会捂眼并暂停键鼠反馈。</p>
+        </div>
+      </article>
+      <article class="feature">
+        <img class="feature-media" src="assets/official/water.jpg" width="912" height="620" loading="lazy" alt="白猫挥爪并举起水瓶">
+        <div class="feature-copy">
+          <h3>到点举个水瓶</h3>
+          <p>喝水、走动或休息的时间到了，它会带着道具来提醒。开「一起专注」，它就戴上耳机安静待着。</p>
+        </div>
+      </article>
+      <article class="feature">
+        <video class="feature-media" controls playsinline preload="none" poster="assets/official/edge.jpg" width="920" height="626" aria-label="播放侧边巡游演示"><source src="assets/official/edge.mp4" type="video/mp4"></video>
+        <div class="feature-copy">
+          <h3>躲到屏幕边上偷看</h3>
+          <p>把它拖到桌面左边缘或右边缘，贴边松手。它会探出半张脸，沿着边缘慢慢往上或往下爬。</p>
+        </div>
+      </article>
+      <article class="feature">
+        <video class="feature-media" controls playsinline preload="none" poster="assets/official/paper.jpg" width="920" height="626" aria-label="播放推纸团演示"><source src="assets/official/paper.mp4" type="video/mp4"></video>
+        <div class="feature-copy">
+          <h3>摸鱼 20 秒</h3>
+          <p>点一下纸团把它推过去，桌宠再推回来。休息完还能收下贴纸，把喜欢的那张摆到桌角。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="shell section downloads" id="downloads" aria-labelledby="downloads-title">
+    <div class="section-heading">
+      <h2 id="downloads-title">下载 Cyberpet</h2>
+      <p>选择要安装的设备。下载链接均打开夸克网盘。</p>
+    </div>
+    <div class="device-status">
+      <span class="device-indicator" aria-hidden="true"></span>
+      <div><strong id="device-title">选择你的系统版本</strong>
+      <p id="device-description" role="status" aria-atomic="true">如果你是替另一台设备下载，可以直接选下方对应的安装包。</p></div>
+    </div>
+    <div class="download-grid">
+      <article class="download-card" id="windows-x64">
+        <div class="platform-heading"><span class="platform-icon" aria-hidden="true">WIN</span><span class="recommendation" hidden>推荐</span></div>
+        <h3>Windows x64</h3><p>Windows 10 / 11 · EXE</p>
+        <a class="button download-button" href="https://pan.quark.cn/s/70570d0c2cb0?pwd=AM1r" target="_blank" rel="noopener noreferrer" aria-label="在夸克网盘下载 Windows x64">打开夸克网盘 <span aria-hidden="true">↗</span></a>
+        <div class="extract">提取码 <code>AM1r</code><button class="copy-code" type="button" data-copy="AM1r" aria-label="复制 Windows x64 提取码" hidden>复制</button></div>
+      </article>
+      <article class="download-card" id="mac-arm64">
+        <div class="platform-heading"><span class="platform-icon" aria-hidden="true">M</span><span class="recommendation" hidden>推荐</span></div>
+        <h3>macOS arm64</h3><p>Apple 芯片 · macOS 13+ · DMG</p>
+        <a class="button download-button" href="https://pan.quark.cn/s/a308cc781039?pwd=ntME" target="_blank" rel="noopener noreferrer" aria-label="在夸克网盘下载 macOS arm64">打开夸克网盘 <span aria-hidden="true">↗</span></a>
+        <div class="extract">提取码 <code>ntME</code><button class="copy-code" type="button" data-copy="ntME" aria-label="复制 macOS arm64 提取码" hidden>复制</button></div>
+      </article>
+      <article class="download-card" id="mac-x64">
+        <div class="platform-heading"><span class="platform-icon" aria-hidden="true">M</span><span class="recommendation" hidden>推荐</span></div>
+        <h3>macOS x64</h3><p>Intel 芯片 · macOS 13+ · DMG</p>
+        <a class="button download-button" href="https://pan.quark.cn/s/6de7c2e588e7?pwd=4HCT" target="_blank" rel="noopener noreferrer" aria-label="在夸克网盘下载 macOS x64">打开夸克网盘 <span aria-hidden="true">↗</span></a>
+        <div class="extract">提取码 <code>4HCT</code><button class="copy-code" type="button" data-copy="4HCT" aria-label="复制 macOS x64 提取码" hidden>复制</button></div>
+      </article>
+      <article class="download-card" id="linux-amd64">
+        <div class="platform-heading"><span class="platform-icon" aria-hidden="true">LNX</span><span class="recommendation" hidden>推荐</span></div>
+        <h3>Linux amd64</h3><p>x86-64 桌面 · DEB / TAR.GZ</p>
+        <a class="button download-button" href="https://pan.quark.cn/s/a05847808f2b?pwd=vwLJ" target="_blank" rel="noopener noreferrer" aria-label="在夸克网盘下载 Linux amd64">打开夸克网盘 <span aria-hidden="true">↗</span></a>
+        <div class="extract">提取码 <code>vwLJ</code><button class="copy-code" type="button" data-copy="vwLJ" aria-label="复制 Linux amd64 提取码" hidden>复制</button></div>
+      </article>
+      <article class="download-card" id="android">
+        <div class="platform-heading"><span class="platform-icon" aria-hidden="true">AND</span><span class="recommendation" hidden>推荐</span></div>
+        <h3>Android</h3><p>Android 8.0+ · 调试 APK</p>
+        <a class="button download-button" href="https://pan.quark.cn/s/94ec476cbdf9?pwd=cnyd" target="_blank" rel="noopener noreferrer" aria-label="在夸克网盘下载 Android APK">打开夸克网盘 <span aria-hidden="true">↗</span></a>
+        <div class="extract">提取码 <code>cnyd</code><button class="copy-code" type="button" data-copy="cnyd" aria-label="复制 Android 提取码" hidden>复制</button></div>
+      </article>
+    </div>
+    <p class="copy-status sr-only" id="copy-status" role="status"></p>
+    <aside class="compatibility" aria-labelledby="compatibility-title">
+      <h3 id="compatibility-title">兼容性</h3>
+      <div>
+        <p>iPhone、iPad、ChromeOS、32 位 Windows、Windows ARM64 和 Linux ARM 当前没有官方安装包。macOS 12 及更早版本、Windows 8.1 及更早版本、Android 8.0 以下版本超出支持范围。</p>
+        <p>Linux 全局键鼠联动需要 X11 和 RECORD 扩展。Wayland 只支持应用内键鼠联动，当前也无法使用贴边巡游。Android 与网页版可体验基础互动，专注、便签、轻提醒和推纸团在桌面版中提供。</p>
+        <a class="text-link" href="demo.html">在浏览器里试一试 <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+  </section>
+
+  <section class="shell section guide" id="install" aria-labelledby="install-title">
+    <div class="section-heading"><h2 id="install-title">安装与使用</h2></div>
+    <div class="guide-grid">
+      <div class="guide-steps">
+        <h3>按系统安装</h3>
+        <details id="install-windows">
+          <summary>Windows <span>x64</span></summary>
+          <ol>
+            <li>在「设置 → 系统 → 关于」查看「系统类型」，选择 x64 安装包。</li>
+            <li>下载后运行 <code>.exe</code>，按照安装向导完成安装，再从开始菜单打开 Cyberpet。</li>
+          </ol>
+        </details>
+        <details id="install-mac">
+          <summary>macOS <span>Apple 芯片 / Intel</span></summary>
+          <ol>
+            <li>打开「 → 关于本机」。「芯片」显示 Apple M 系列就选 arm64，「处理器」显示 Intel 就选 x64。</li>
+            <li>打开 <code>.dmg</code>，把 Cyberpet 拖到「应用程序」，再从那里打开。如果系统提示未公证，确认安装包来源可信后，可在「系统设置 → 隐私与安全性」选择「仍要打开」。</li>
+            <li>需要跨应用键盘联动时，按面板提示授权「输入监控」和「辅助功能」，再点「重新检测」或重启 Cyberpet。</li>
+          </ol>
+        </details>
+        <details id="install-linux">
+          <summary>Linux <span>amd64</span></summary>
+          <ol>
+            <li>在终端运行 <code>uname -m</code>，显示 <code>x86_64</code> 时选择 amd64。</li>
+            <li>Debian、Ubuntu 可在下载目录运行 <code>sudo apt install ./cyberpet_3.1.0_amd64.deb</code>，或用系统的软件安装器打开 DEB。压缩包解开后运行其中的 <code>cyberpet</code>。</li>
+            <li>X11 下如果全局键鼠或密码框识别未生效，检查 <code>python3-xlib</code>、<code>python3-gi</code> 和桌面环境的 AT-SPI。</li>
+          </ol>
+        </details>
+        <details id="install-android">
+          <summary>Android <span>8.0+</span></summary>
+          <ol>
+            <li>在设备上打开下载的 APK，按照系统提示安装。如果系统要求授权，只给负责安装的浏览器或文件管理器开启「允许来自此来源」，安装完可收回。</li>
+            <li>打开 Cyberpet，按提示开启「显示在其他应用上层」。需要外接键盘联动可开启辅助功能，想用软键盘联动可在应用内启用并切换到 Cyberpet 输入法。</li>
+            <li>若从旧签名的 3.0.12 调试包升级，请先保存需要的设置，再卸载旧版并安装新版。</li>
+          </ol>
+        </details>
+      </div>
+      <div class="guide-operations">
+        <h3>装好后怎么玩</h3>
+        <dl>
+          <dt>让它上桌</dt><dd>桌面版点「显示桌宠」，按住悬浮桌宠的键盘区域拖动。点右下角齿轮打开控制面板。</dd>
+          <dt>摸摸脑袋</dt><dd>轻点脑袋或按回车、空格会触发暴走。按住轻抚，可以看到它开心、挠痒和打滚。</dd>
+          <dt>打开「桌边」</dt><dd>用悬浮窗上的「桌边」按钮找专注、便签、提醒、纪念册和推纸团，也可以从系统托盘打开。</dd>
+          <dt>用自己的头像和配音</dt><dd>在「外观」里点「选择头像」，在「声音」里选择暴走配音，再点「试试暴走」。</dd>
+        </dl>
+      </div>
+    </div>
+    <article class="extras" id="extras" aria-labelledby="extras-title">
+      <img src="assets/official/avatar.jpg" width="912" height="620" loading="lazy" alt="使用白小纯头像的 Cyberpet 示例">
+      <div class="extras-copy">
+        <h3 id="extras-title">白小纯头像与配音</h3>
+        <p>下载后在控制面板里导入头像和配音。</p>
+        <a class="button secondary" href="https://pan.quark.cn/s/9f7c32ccafa5?pwd=qRh3" target="_blank" rel="noopener noreferrer">下载素材 <span aria-hidden="true">↗</span></a>
+        <div class="extract">提取码 <code>qRh3</code><button class="copy-code" type="button" data-copy="qRh3" aria-label="复制白小纯头像与配音提取码" hidden>复制</button></div>
+      </div>
+    </article>
+  </section>
 </main>
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <a class="wordmark" href="./"><img src="assets/official/icon.png" width="28" height="28" alt="">Cyberpet</a>
+    <div><a href="https://chrison.cn/">目的地 · Chrison</a><a href="https://github.com/ChrisonLeon/Cyberpet">GitHub</a></div>
+  </div>
+</footer>
 </body>
 </html>

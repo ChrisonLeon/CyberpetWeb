@@ -157,7 +157,7 @@ h1, h2, h3, p, figure { margin: 0; }
 .device-status[data-state="recommended"] .device-indicator { background: var(--mint); }
 .device-status[data-state="unavailable"] .device-indicator { background: #f3c593; }
 .device-status p { margin-top: .15rem; color: var(--muted); font-size: .87rem; }
-.download-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem; }
+.download-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
 .download-card {
   min-width: 0;
   display: flex;

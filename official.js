@@ -15,7 +15,8 @@ function getPlatform(navigator) {
 
 function getArchitecture(platform, agent, hints) {
   const {architecture, bitness, wow64} = hints;
-  if (architecture === 'arm') return bitness === '32' ? 'arm' : 'arm64';
+  if (architecture === 'arm' && bitness === '32') return 'arm';
+  if (architecture === 'arm' && (bitness === '64' || platform === 'mac')) return 'arm64';
   if (architecture === 'x86') {
     if (bitness === '64' || wow64) return 'x64';
     if (bitness === '32') return 'x86';
@@ -55,18 +56,24 @@ function getDownload(navigator, hints) {
     case 'windows': {
       const version = /Windows NT (\d+(?:\.\d+)?)/.exec(agent)?.[1];
       if (version && Number(version) < 10) {
-        return notice('unavailable', '这个 Windows 版本超出支持范围', '安装包支持 Windows 10 和 Windows 11 的 x64 设备。也可以在线试玩。');
-      }
-      if (architecture && architecture !== 'x64') {
-        return notice('unavailable', '当前没有适合此架构的 Windows 安装包', 'Windows 版提供 x64 安装包。32 位系统与 Windows ARM64 暂无官方安装包，可以在线试玩。');
+        return notice('unavailable', '这个 Windows 版本超出支持范围', '可选择 Windows 10 / 11 x64 或 Windows 11 ARM64 安装包，也可以在线试玩。');
       }
       if (architecture === 'x64') return recommendation('windows-x64', '为你推荐 Windows x64');
-      return notice('choice', '检测到 Windows，请核对系统类型', '在「设置 → 系统 → 关于」查看系统类型。x64 设备可以下载下方的 Windows 版。', ['windows-x64']);
+      if (architecture === 'arm64') {
+        const platformVersion = Number.parseInt(hints.platformVersion, 10);
+        if (platformVersion >= 1 && platformVersion < 13) {
+          return notice('unavailable', 'Windows ARM64 安装包适用于 Windows 11', '检测到较早的 Windows 版本，你可以在线试玩。');
+        }
+        return recommendation('windows-arm64', '为你推荐 Windows ARM64', '请确认设备运行 Windows 11，再下载已高亮的 ARM64 安装包。');
+      }
+      if (architecture) return notice('unavailable', '当前没有适合此架构的 Windows 安装包', '32 位 Windows 暂无安装包，你可以在线试玩。');
+      return notice('choice', '检测到 Windows，请核对系统类型', '在「设置 → 系统 → 关于」查看系统类型，然后选择 x64 或 Windows 11 ARM64。', ['windows-x64', 'windows-arm64']);
     }
     case 'linux':
       if (architecture === 'x64') return recommendation('linux-amd64', '为你推荐 Linux amd64');
-      if (architecture) return notice('unavailable', '当前没有适合此架构的 Linux 安装包', 'Linux 版提供 amd64 安装包。你可以在线试玩。');
-      return notice('choice', '检测到 Linux，请核对处理器架构', '在终端运行 uname -m。显示 x86_64 时选择 Linux amd64。', ['linux-amd64']);
+      if (architecture === 'arm64') return recommendation('linux-arm64', '为你推荐 Linux ARM64', '已高亮 ARM64 的 DEB 安装包，安装验收使用 Ubuntu 24.04。');
+      if (architecture) return notice('unavailable', '当前没有适合此架构的 Linux 安装包', '安装包支持 amd64 和 ARM64 桌面，你可以在线试玩。');
+      return notice('choice', '检测到 Linux，请核对处理器架构', '在终端运行 uname -m。x86_64 选 amd64，aarch64 选 ARM64。', ['linux-amd64', 'linux-arm64']);
     case 'android': {
       const major = Number.parseInt(hints.platformVersion || /Android (\d+)/.exec(agent)?.[1], 10);
       if (major > 0 && major < 8) {

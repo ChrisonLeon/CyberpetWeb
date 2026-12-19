@@ -133,4 +133,12 @@ for (const button of document.querySelectorAll('[data-copy]')) {
   });
 }
 
+const gallery = document.querySelector('.features');
+const galleryVideos = gallery.querySelectorAll('video');
+gallery.addEventListener('play', event => {
+  for (const video of galleryVideos) {
+    if (video !== event.target && !video.paused) video.pause();
+  }
+}, true);
+
 detectDownload();

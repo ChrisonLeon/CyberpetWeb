@@ -121,12 +121,32 @@ h1, h2, h3, p, figure { margin: 0; }
 .section-heading { margin-bottom: 1.6rem; }
 .section-heading h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.25; }
 .section-heading p { color: var(--muted); margin-top: .55rem; }
-.feature-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .95rem; }
+.demo-nav { display: flex; flex-wrap: wrap; gap: .45rem 1.1rem; margin-top: .8rem; color: var(--lavender); }
+.demo-nav a { font-size: .88rem; font-weight: 650; }
+.demo-nav a:hover { text-decoration: underline; }
+.demo-group { scroll-margin-top: 1rem; }
+.demo-group + .demo-group { margin-top: clamp(1.7rem, 4vw, 3rem); }
+.demo-heading { margin-bottom: .65rem; font-size: clamp(1.18rem, 2.15vw, 1.52rem); line-height: 1.35; }
+.demo-heading span { margin-left: .4rem; color: var(--subtle); font-size: .77rem; font-weight: 550; }
+.feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .95rem; }
+.interaction-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .feature { overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 1rem; }
 .feature-media { width: 100%; height: auto; aspect-ratio: 1.47; object-fit: cover; background: #251e33; }
+.feature-media:focus-visible { outline-offset: -4px; }
 .feature-copy { padding: .98rem 1.02rem 1.16rem; }
-.feature h3 { font-size: 1.11rem; }
+.feature h4 { margin: 0; font-size: 1.08rem; }
 .feature p { margin-top: .35rem; color: var(--muted); font-size: .87rem; line-height: 1.65; }
+.avatar-gallery { padding: clamp(.9rem, 2.5vw, 1.55rem); border-radius: 1rem; border: 1px solid #4a3b59; background: #241c32; }
+.avatar-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .8rem 1.25rem; margin-bottom: .85rem; }
+.avatar-heading .demo-heading { margin-bottom: .3rem; }
+.avatar-heading p { color: var(--muted); font-size: .89rem; }
+.avatar-download .button { min-height: 2.35rem; font-size: .84rem; }
+.avatar-download .extract { margin-top: .15rem; }
+.social-preview { margin: clamp(1.4rem, 3vw, 2.25rem) auto 0; max-width: 46rem; }
+.social-preview a { display: block; overflow: hidden; border-radius: .8rem; border: 1px solid var(--line); }
+.social-preview a:hover { border-color: var(--lavender); }
+.social-preview img { width: 100%; height: auto; }
+.social-preview figcaption { margin-top: .45rem; text-align: center; color: var(--subtle); font-size: .82rem; }
 
 .device-status {
   display: flex;
@@ -201,13 +221,6 @@ details code { color: var(--lavender); overflow-wrap: anywhere; }
 .guide-operations dl { margin: 0; display: grid; gap: .3rem; }
 .guide-operations dt { font-size: .9rem; font-weight: 700; color: var(--lavender); }
 .guide-operations dd { margin: 0 0 .4rem; color: var(--muted); font-size: .87rem; line-height: 1.65; }
-.extras { display: grid; grid-template-columns: minmax(0, .46fr) minmax(0, .54fr); margin-top: 1.55rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--panel); overflow: hidden; }
-.extras img { width: 100%; height: 100%; max-height: 14.5rem; object-fit: cover; object-position: center; }
-.extras-copy { padding: 1.3rem; align-self: center; }
-.extras h3 { font-size: 1.22rem; }
-.extras p { color: var(--muted); font-size: .89rem; margin: .28rem 0 .75rem; }
-.extras .extract { max-width: 10rem; }
-.extras .button { min-height: 2.45rem; font-size: .84rem; }
 .site-footer { border-top: 1px solid var(--line); }
 .footer-inner { display: flex; gap: 1rem; justify-content: space-between; align-items: center; padding-block: 1.35rem; }
 .footer-inner > div { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 1rem; color: var(--muted); font-size: .86rem; }
@@ -227,13 +240,13 @@ details code { color: var(--lavender); overflow-wrap: anywhere; }
   .guide-grid { grid-template-columns: 1fr; }
   .download-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .compatibility { grid-template-columns: 1fr; gap: .35rem; }
-  .extras { grid-template-columns: 1fr; }
-  .extras img { max-height: 11rem; object-position: center 35%; }
+}
+@media (max-width: 30rem) {
+  .feature-grid { grid-template-columns: 1fr; gap: .65rem; }
 }
 @media (max-width: 24rem) {
-  .feature-grid { gap: .55rem; }
   .feature-copy { padding: .72rem; }
-  .feature h3 { font-size: .96rem; }
+  .feature h4 { font-size: .96rem; }
   .feature p { font-size: .82rem; }
   .download-grid { gap: .5rem; }
   .download-card { padding: .68rem; }

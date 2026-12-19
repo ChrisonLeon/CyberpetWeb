@@ -22,7 +22,7 @@
   <div class="shell header-inner">
     <a class="wordmark" href="./" aria-label="Cyberpet 首页"><img src="assets/official/icon.png" width="34" height="34" alt="">Cyberpet</a>
     <nav class="main-nav" aria-label="主导航">
-      <a href="#features">好玩的地方</a>
+      <a href="#features">功能演示</a>
       <a href="#install">安装与使用</a>
       <a class="nav-download" href="#downloads">下载 <span aria-hidden="true">↓</span></a>
     </nav>
@@ -52,38 +52,126 @@
   <section class="shell section features" id="features" aria-labelledby="features-title">
     <div class="section-heading">
       <h2 id="features-title">它在桌角都干些什么？</h2>
-      <p>有时跟着你忙，有时自己在旁边玩。</p>
+      <nav class="demo-nav" aria-label="演示分类">
+        <a href="#interactions">键鼠和摸头</a>
+        <a href="#desk-demos">桌边工具</a>
+        <a href="#extras">头像与配音</a>
+      </nav>
     </div>
-    <div class="feature-grid">
-      <article class="feature">
-        <img class="feature-media" src="assets/official/keyboard.jpg" width="912" height="620" loading="lazy" alt="白猫伸爪操作桌宠的鼠标">
-        <div class="feature-copy">
-          <h3>跟你一起敲键盘</h3>
-          <p>键帽会从对应位置弹起，鼠标一动，桌宠也会伸爪跟过去。识别到系统标记的密码框时，它会捂眼并暂停键鼠反馈。</p>
+    <section class="demo-group" id="interactions" aria-labelledby="interactions-title">
+      <h3 class="demo-heading" id="interactions-title">键鼠和摸头</h3>
+      <div class="feature-grid interaction-grid">
+        <article class="feature">
+          <video class="feature-media" controls playsinline preload="none" poster="assets/official/keyboard.jpg" width="644" height="438" aria-label="播放键帽弹起和键盘声音"><source src="assets/official/keyboard.mp4" type="video/mp4"></video>
+          <div class="feature-copy">
+            <h4>键帽起飞</h4>
+            <p>你敲一下，桌宠跟着敲，按下的键帽还会弹起来。点播放能听到按键声。</p>
+          </div>
+        </article>
+        <article class="feature">
+          <video class="feature-media" controls playsinline preload="none" poster="assets/official/mouse.jpg" width="644" height="438" aria-label="播放桌宠伸爪跟随鼠标"><source src="assets/official/mouse.mp4" type="video/mp4"></video>
+          <div class="feature-copy">
+            <h4>鼠标一动，它也伸爪</h4>
+            <p>移动鼠标，它会跟着挪动爪子。点击和滚轮也有动画反馈。</p>
+          </div>
+        </article>
+        <article class="feature">
+          <video class="feature-media" controls playsinline preload="none" poster="assets/official/petting.jpg" width="644" height="438" aria-label="播放橘猫被摸头后打滚"><source src="assets/official/petting.mp4" type="video/mp4"></video>
+          <div class="feature-copy">
+            <h4>摸头摸到打滚</h4>
+            <p>按住脑袋来回摸，它会开心、挠痒和打滚。轻点一下就会暴走。</p>
+          </div>
+        </article>
+        <article class="feature">
+          <video class="feature-media" controls playsinline preload="none" poster="assets/official/privacy.jpg" width="644" height="438" aria-label="播放豚鼠捂眼与遮挡键盘"><source src="assets/official/privacy.mp4" type="video/mp4"></video>
+          <div class="feature-copy">
+            <h4>输入密码时捂眼</h4>
+            <p>识别到系统标记的密码框时，它会遮住键盘、捂住眼睛，并暂停键鼠反馈。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="demo-group" id="desk-demos" aria-labelledby="desk-demos-title">
+      <h3 class="demo-heading" id="desk-demos-title">桌边工具 <span>桌面版</span></h3>
+      <div class="feature-grid">
+        <article class="feature">
+          <video class="feature-media" controls playsinline preload="none" poster="assets/official/water.jpg" width="644" height="438" aria-label="播放白猫挥爪举水瓶"><source src="assets/official/water.mp4" type="video/mp4"></video>
+          <div class="feature-copy">
+            <h4>到点举个水瓶</h4>
+            <p>喝水、走动或休息的时间到了，它会挥爪，带着对应的道具来提醒。</p>
+          </div>
+        </article>
+        <article class="feature">
+          <video class="feature-media" controls playsinline preload="none" poster="assets/official/focus.jpg" width="644" height="438" aria-label="播放戴耳机开始专注"><source src="assets/official/focus.mp4" type="video/mp4"></video>
+          <div class="feature-copy">
+            <h4>一起专注</h4>
+            <p>开个计时，桌宠戴上耳机，安静陪你做完手上的事。</p>
+          </div>
+        </article>
+        <article class="feature">
+          <video class="feature-media" controls playsinline preload="none" poster="assets/official/note.jpg" width="644" height="438" aria-label="播放从桌宠旁打开便签"><source src="assets/official/note.mp4" type="video/mp4"></video>
+          <div class="feature-copy">
+            <h4>回桌有张便签</h4>
+            <p>离开前给自己留句话。回来点开桌宠旁的「便签」，就能接着做。</p>
+          </div>
+        </article>
+        <article class="feature">
+          <video class="feature-media" controls playsinline preload="none" poster="assets/official/edge.jpg" width="920" height="626" aria-label="播放侧边巡游演示"><source src="assets/official/edge.mp4" type="video/mp4"></video>
+          <div class="feature-copy">
+            <h4>躲到屏幕边上偷看</h4>
+            <p>把它拖到桌面左边缘或右边缘，贴边松手。它会探出半张脸，沿着边缘慢慢往上或往下爬。</p>
+          </div>
+        </article>
+        <article class="feature">
+          <video class="feature-media" controls playsinline preload="none" poster="assets/official/paper.jpg" width="920" height="626" aria-label="播放推纸团演示"><source src="assets/official/paper.mp4" type="video/mp4"></video>
+          <div class="feature-copy">
+            <h4>摸鱼 20 秒</h4>
+            <p>点一下纸团把它推过去，桌宠再推回来。一局 20 秒。</p>
+          </div>
+        </article>
+        <article class="feature">
+          <video class="feature-media" controls playsinline preload="none" poster="assets/official/album.jpg" width="644" height="438" aria-label="播放花猫摆出桌角贴纸"><source src="assets/official/album.mp4" type="video/mp4"></video>
+          <div class="feature-copy">
+            <h4>桌面纪念册</h4>
+            <p>完成专注或休息可以收集贴纸，挑一张喜欢的摆在桌宠旁。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="demo-group avatar-gallery" id="extras" aria-labelledby="extras-title">
+      <div class="avatar-heading">
+        <div>
+          <h3 class="demo-heading" id="extras-title">换个头像，也换个声音</h3>
+          <p>三段演示都保留了原声，点播放就能听。</p>
         </div>
-      </article>
-      <article class="feature">
-        <img class="feature-media" src="assets/official/water.jpg" width="912" height="620" loading="lazy" alt="白猫挥爪并举起水瓶">
-        <div class="feature-copy">
-          <h3>到点举个水瓶</h3>
-          <p>喝水、走动或休息的时间到了，它会带着道具来提醒。开「一起专注」，它就戴上耳机安静待着。</p>
+        <div class="avatar-download">
+          <a class="button secondary" href="https://pan.quark.cn/s/9f7c32ccafa5?pwd=qRh3" target="_blank" rel="noopener noreferrer">下载白小纯头像与配音 <span aria-hidden="true">↗</span></a>
+          <div class="extract">提取码 <code>qRh3</code><button class="copy-code" type="button" data-copy="qRh3" aria-label="复制白小纯头像与配音提取码" hidden>复制</button></div>
         </div>
-      </article>
-      <article class="feature">
-        <video class="feature-media" controls playsinline preload="none" poster="assets/official/edge.jpg" width="920" height="626" aria-label="播放侧边巡游演示"><source src="assets/official/edge.mp4" type="video/mp4"></video>
-        <div class="feature-copy">
-          <h3>躲到屏幕边上偷看</h3>
-          <p>把它拖到桌面左边缘或右边缘，贴边松手。它会探出半张脸，沿着边缘慢慢往上或往下爬。</p>
-        </div>
-      </article>
-      <article class="feature">
-        <video class="feature-media" controls playsinline preload="none" poster="assets/official/paper.jpg" width="920" height="626" aria-label="播放推纸团演示"><source src="assets/official/paper.mp4" type="video/mp4"></video>
-        <div class="feature-copy">
-          <h3>摸鱼 20 秒</h3>
-          <p>点一下纸团把它推过去，桌宠再推回来。休息完还能收下贴纸，把喜欢的那张摆到桌角。</p>
-        </div>
-      </article>
-    </div>
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <video class="feature-media" controls playsinline preload="none" poster="assets/official/avatar.jpg" width="644" height="438" aria-label="播放白小纯头像和能别放屁吗配音"><source src="assets/official/avatar.mp4" type="video/mp4"></video>
+          <div class="feature-copy"><h4>白小纯 · 能别放屁吗</h4></div>
+        </article>
+        <article class="feature">
+          <video class="feature-media" controls playsinline preload="none" poster="assets/official/avatar-2.jpg" width="644" height="438" aria-label="播放自选头像和白小纯的不要搞我配音"><source src="assets/official/avatar-2.mp4" type="video/mp4"></video>
+          <div class="feature-copy"><h4>白小纯配音 · 不要搞我</h4></div>
+        </article>
+        <article class="feature">
+          <video class="feature-media" controls playsinline preload="none" poster="assets/official/avatar-3.jpg" width="644" height="438" aria-label="播放自选头像和给我好好说话配音"><source src="assets/official/avatar-3.mp4" type="video/mp4"></video>
+          <div class="feature-copy"><h4>给我好好说话</h4></div>
+        </article>
+      </div>
+    </section>
+    <figure class="social-preview">
+      <a href="assets/official/overview.jpg" aria-label="查看竖屏海报原图">
+        <img src="assets/official/overview.jpg" width="1176" height="924" loading="lazy" alt="Cyberpet 的 13 张竖屏演示海报总览">
+      </a>
+      <figcaption>之前做的 13 张竖屏海报，可以点开看大图。</figcaption>
+    </figure>
   </section>
 
   <section class="shell section downloads" id="downloads" aria-labelledby="downloads-title">
@@ -186,15 +274,6 @@
         </dl>
       </div>
     </div>
-    <article class="extras" id="extras" aria-labelledby="extras-title">
-      <img src="assets/official/avatar.jpg" width="912" height="620" loading="lazy" alt="使用白小纯头像的 Cyberpet 示例">
-      <div class="extras-copy">
-        <h3 id="extras-title">白小纯头像与配音</h3>
-        <p>下载后在控制面板里导入头像和配音。</p>
-        <a class="button secondary" href="https://pan.quark.cn/s/9f7c32ccafa5?pwd=qRh3" target="_blank" rel="noopener noreferrer">下载素材 <span aria-hidden="true">↗</span></a>
-        <div class="extract">提取码 <code>qRh3</code><button class="copy-code" type="button" data-copy="qRh3" aria-label="复制白小纯头像与配音提取码" hidden>复制</button></div>
-      </div>
-    </article>
   </section>
 </main>
 <footer class="site-footer">
